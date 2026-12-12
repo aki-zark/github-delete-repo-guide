@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHubのリポジトリを削除する方法（スマホ版）</title>
+<style>
+:root{--bg:#fff;--fg:#1f2328;--sub:#59636e;--bd:#d0d7de;--card:#f6f8fa;--ac:#0969da;--warn:#fff8c5;--danger:#cf222e;--dbg:#ffebe9}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--sub:#9198a1;--bd:#30363d;--card:#161b22;--ac:#4493f8;--warn:#3d2e00;--danger:#ff7b72;--dbg:#3a1618}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.75;font-size:16px}
+main{max-width:680px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.4rem;line-height:1.4;margin:.2em 0 .6em}
+h2{font-size:1.15rem;margin:2em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--bd)}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:12px 0}
+.warn{background:var(--warn)}
+.danger{background:var(--dbg);border-color:var(--danger)}
+label.f{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+input[type=text]{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font-size:1rem}
+ol{padding-left:1.4em}
+ul{padding-left:1.3em}
+li{margin:.7em 0}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--card);border:1px solid var(--bd);border-radius:4px;padding:1px 5px;word-break:break-all}
+.small{font-size:.88rem;color:var(--sub)}
+.en{font-weight:700}
+a{color:var(--ac);word-break:break-all}
+.hl{background:var(--warn);padding:0 3px;border-radius:3px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:.6em 0}
+.chk input{margin-top:.45em;width:1.1em;height:1.1em;flex:none}
+#note{color:var(--danger);font-size:.85rem;min-height:1.2em}
+</style>
+</head>
+<body>
+<main>
+<h1>GitHubのリポジトリを削除する方法<br>（スマホ版）</h1>
+<p class="small">テスト用に作って放置しているリポジトリなどを、スマホのブラウザ（SafariやChrome）で削除する手順です。</p>
+
+<div class="box danger">
+  <b>⚠ 削除すると、基本的に元に戻せません。</b><br>
+  中のファイルも変更履歴も消えます。消してよいか、先に下の「削除する前の確認」を見てください。
+</div>
+
+<h2>① 削除したいリポジトリを入力</h2>
+<div class="box">
+  <label class="f" for="user">GitHubのユーザー名</label>
+  <input type="text" id="user" value="aki-zark" autocapitalize="off" autocomplete="off" spellcheck="false">
+  <label class="f" for="repo">削除したいリポジトリの名前</label>
+  <input type="text" id="repo" value="test2" autocapitalize="off" autocomplete="off" spellcheck="false">
+  <div id="note"></div>
+</div>
+
+<h2>削除する前の確認</h2>
+<div class="box">
+  <div class="chk"><input type="checkbox" id="c1"><label for="c1">中に残したいファイルはない（あれば、ファイルを開いて中身をコピーして、メモなどに保存しておく）</label></div>
+  <div class="chk"><input type="checkbox" id="c2"><label for="c2">このリポジトリのURLを、他の人に教えていない／困る人はいない</label></div>
+  <div class="chk"><input type="checkbox" id="c3"><label for="c3">削除するリポジトリの名前を、もう一度確認した（<code data-v="full"></code>）</label></div>
+</div>
+<p class="small">削除すると、このリポジトリを公開していたページ <span class="mono" data-v="siteUrl"></span> も表示されなくなります。</p>
+
+<h2>② 削除の手順</h2>
+<ol>
+  <li>削除したいリポジトリを開く<br><a data-href="repo" target="_blank" rel="noopener"><span data-v="repoUrl"></span></a></li>
+  <li>画面上のタブから <span class="en">Settings</span>（設定）をタップする<br><span class="small">タブが見えないときは、<span class="en">…</span>（三つの点）や <span class="en">≡</span> の中にあります。次のURLを直接開いてもOKです。<br><a data-href="settings" target="_blank" rel="noopener"><span data-v="settingsUrl"></span></a></span></li>
+  <li>一番下までスクロールして、<span class="hl">赤い枠</span>の <span class="en">Danger Zone</span>（危険ゾーン）を探す</li>
+  <li><span class="en">Delete this repository</span>（このリポジトリを削除）をタップする</li>
+  <li>確認の画面が出るので、<span class="en">I want to delete this repository</span>（削除したい）をタップする</li>
+  <li>次の画面で <span class="en">I have read and understand these effects</span>（影響を理解しました）をタップする</li>
+  <li>入力欄に、画面に表示されているリポジトリ名を入力する<br>→ <code data-v="full"></code></li>
+  <li><span class="en">Delete this repository</span> をタップする</li>
+  <li>パスワードやコードの入力を求められたら、入力する</li>
+</ol>
+
+<div class="box warn">
+  <b>こんなときは</b><br>
+  ・<span class="en">Delete this repository</span> が見つからない → <span class="en">Settings</span> の画面を一番下までスクロールしているか確認してください。<br>
+  ・入力してもボタンが押せない → 名前が1文字でも違うと押せません。表示されている名前をコピーして貼り付けると確実です。<br>
+  ・<span class="en">Settings</span> が出ない → 自分のリポジトリではない（他の人のもの）可能性があります。
+</div>
+
+<h2>③ 削除したあとにやること</h2>
+<p>リンク集ページ（<code data-v="ghio"></code> の <code>index.html</code>）に、削除したリポジトリへのリンクが残っているときは、その行を消します。</p>
+<ol>
+  <li><a data-href="linkrepo" target="_blank" rel="noopener"><span data-v="linkUrl"></span></a> を開く</li>
+  <li><span class="en">index.html</span> をタップ →鉛筆のアイコン（<span class="en">Edit</span>）をタップする</li>
+  <li>次のような行を探して、行ごと消す<br><code data-v="liLine"></code></li>
+  <li><span class="en">Commit changes...</span> → <span class="en">Commit changes</span> を押す</li>
+</ol>
+
+<h2>消したくないけど目立たせたくない場合</h2>
+<p><span class="en">Settings</span> の <span class="en">Danger Zone</span> には、ほかに次のものもあります。</p>
+<ul>
+  <li><span class="en">Change visibility</span>（公開範囲の変更）→ <span class="en">Private</span>（非公開）にできます。ただし、無料プランだとPrivateにしてGitHub Pagesの公開が止まる場合があります。</li>
+  <li><span class="en">Archive this repository</span>（アーカイブ）→ 読み取り専用にして、残しておけます。</li>
+</ul>
+<p class="small">放置しているテスト用なら、削除のほうがすっきりします。</p>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  function safe(s){return String(s).trim().replace(/[^A-Za-z0-9._-]/g,"")}
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function update(){
+    var rawU=$("user").value, rawR=$("repo").value;
+    var user=safe(rawU)||"ユーザー名", repo=safe(rawR)||"リポジトリ名";
+    $("note").textContent=(rawU.trim()!==safe(rawU)||rawR.trim()!==safe(rawR))?"使えない文字（日本語・スペースなど）は取り除いて表示しています。":"";
+    var ghio=user+".github.io";
+    var v={
+      full:user+"/"+repo,
+      repoUrl:"https://github.com/"+user+"/"+repo,
+      settingsUrl:"https://github.com/"+user+"/"+repo+"/settings",
+      siteUrl:"https://"+ghio+"/"+repo+"/",
+      ghio:ghio,
+      linkUrl:"https://github.com/"+user+"/"+ghio,
+      liLine:'<li><a href="/'+repo+'/">表示名</a></li>'
+    };
+    document.querySelectorAll("[data-v]").forEach(function(el){el.textContent=v[el.getAttribute("data-v")]});
+    var map={repo:v.repoUrl,settings:v.settingsUrl,linkrepo:v.linkUrl};
+    document.querySelectorAll("[data-href]").forEach(function(el){el.href=map[el.getAttribute("data-href")]});
+  }
+  $("user").addEventListener("input",update);
+  $("repo").addEventListener("input",update);
+  update();
+})();
+</script>
+</body>
+</html>
